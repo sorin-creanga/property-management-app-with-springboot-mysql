@@ -5,5 +5,5 @@ public interface PropertyService {
 
     PropertyDTO saveProperty(PropertyDTO param);
     List<PropertyDTO> getAllProperties();
-
+    PropertyDTO updateProperty(PropertyDTO param, Long propertyId);
 }

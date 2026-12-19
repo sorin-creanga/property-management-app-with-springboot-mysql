@@ -7,7 +7,9 @@ import com.company.property_management.dto.PropertyDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 // factory designs patterns
 
 
@@ -32,7 +34,33 @@ public class PropertyServiceImplementation implements PropertyService {
 
     @Override
     public List<PropertyDTO> getAllProperties() {
-        return List.of();
+        List<PropertyEntity> listofAllProperties = (List<PropertyEntity>) propertyRepository.findAll();
+        List<PropertyDTO> holderList = new ArrayList<>();
+        for (PropertyEntity pe : listofAllProperties){
+            PropertyDTO dto = propertyConverter.convertEntitytoDTO(pe);
+            holderList.add(dto);
+        }
+
+        return holderList;
+    }
+
+    @Override
+    public PropertyDTO updateProperty(PropertyDTO param, Long propertyId) { // from here
+        Optional<PropertyEntity> optionalPropertyEntity = propertyRepository.findById(propertyId);
+        PropertyDTO dto =null;
+        if (optionalPropertyEntity.isPresent()){
+            PropertyEntity pe = optionalPropertyEntity.get(); // overwrite the data from the param argument
+            pe.setTitle(param.getTitle());
+            pe.setAddress(param.getAddress());
+            pe.setOwnerEmail(param.getOwnerEmail());
+            pe.setPrice(param.getPrice());
+            pe.setDescription(param.getDescription());
+            pe.setOwnerName(param.getOwnerName());
+            dto = propertyConverter.convertEntitytoDTO(pe);
+            propertyRepository.save(pe); // saving the new data
+        }
+
+        return dto;
     }
 
 }
