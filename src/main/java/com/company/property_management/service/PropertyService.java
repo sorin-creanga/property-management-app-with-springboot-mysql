@@ -1,8 +1,9 @@
 package com.company.property_management.service;
-import com.company.property_management.dto.PropertyDTO;;
+import com.company.property_management.dto.PropertyDTO;;import java.util.List;
 
 public interface PropertyService { 
 
-    public PropertyDTO saveProperty(PropertyDTO param);
+    PropertyDTO saveProperty(PropertyDTO param);
+    List<PropertyDTO> getAllProperties();
 
 }

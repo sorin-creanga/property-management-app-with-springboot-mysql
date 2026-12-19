@@ -6,7 +6,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class PropertyDTO {
-
+    private Long Id; // cover base for controller layer DTO -- loose-coupling
     private String title;
     private String description;
     private String ownerName;
