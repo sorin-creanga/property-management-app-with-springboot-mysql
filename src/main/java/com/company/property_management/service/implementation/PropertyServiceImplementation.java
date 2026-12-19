@@ -6,6 +6,8 @@ import com.company.property_management.service.PropertyService;
 import com.company.property_management.dto.PropertyDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,4 +65,38 @@ public class PropertyServiceImplementation implements PropertyService {
         return dto;
     }
 
+    @Override
+    public PropertyDTO updatePropertyDescription(PropertyDTO propertyDTO, Long propId) {
+        Optional<PropertyEntity> optionalPropertyEntity = propertyRepository.findById(propId);
+        PropertyDTO dto = null;
+
+        if (optionalPropertyEntity.isPresent()){
+            PropertyEntity pe = optionalPropertyEntity.get();
+            pe.setDescription(propertyDTO.getDescription());
+            dto = propertyConverter.convertEntitytoDTO(pe);
+            propertyRepository.save(pe);
+        }
+
+        return dto;
+    }
+
+    @Override
+    public PropertyDTO updatePropertyPrice(PropertyDTO propertyDTO, Long propId) {
+        Optional<PropertyEntity> optionalPropertyEntity = propertyRepository.findById(propId);
+        PropertyDTO dto = null;
+
+        if (optionalPropertyEntity.isPresent()){
+            PropertyEntity pe = optionalPropertyEntity.get();
+            pe.setPrice(propertyDTO.getPrice());
+            dto = propertyConverter.convertEntitytoDTO(pe);
+            propertyRepository.save(pe);
+        }
+
+        return dto;
+    }
+
+    @Override
+    public void deleteProperty(Long propId) {
+        propertyRepository.deleteById(propId);
+    }
 }
