@@ -25,7 +25,7 @@ public class PropertyController {
     }
     
    
-    @PostMapping("/savePropert  y") // post mapping endpoint
+    @PostMapping("/saveProperty") // post mapping endpoint
     public ResponseEntity<PropertyDTO> saveProperty(@RequestBody PropertyDTO entity) {
     entity = propertyService1.saveProperty(entity);
     ResponseEntity<PropertyDTO> responseEntity = new ResponseEntity<>(entity, HttpStatus.CREATED);

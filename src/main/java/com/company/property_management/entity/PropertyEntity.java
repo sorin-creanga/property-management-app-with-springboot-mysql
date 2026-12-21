@@ -1,8 +1,11 @@
 package com.company.property_management.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -19,10 +22,12 @@ public class PropertyEntity {
     @Column (nullable = false)// making sure the title column doesn't accept null values
     private String title;
     private String description;
+    @JsonProperty("owner_name")
     private String ownerName;
 
     @Column (unique = true, nullable = false) // making sure no duplicates
-    @Email (message = "@ - Invalid email") //checks email validation
+    @Email (message = "@ - Invalid email")  @JsonProperty("owner_email")
+    @NotBlank(message = "Email is required")//checks email validation
     private String ownerEmail;
     private Double price;
     private String address;
