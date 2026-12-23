@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+spring.datasource.username
+spring.datasource.password

@@ -54,10 +54,10 @@ public class PropertyServiceImplementation implements PropertyService {
             PropertyEntity pe = optionalPropertyEntity.get(); // overwrite the data from the param argument
             pe.setTitle(param.getTitle());
             pe.setAddress(param.getAddress());
-            pe.setOwnerEmail(param.getOwnerEmail());
+
             pe.setPrice(param.getPrice());
             pe.setDescription(param.getDescription());
-            pe.setOwnerName(param.getOwnerName());
+
             dto = propertyConverter.convertEntitytoDTO(pe);
             propertyRepository.save(pe); // saving the new data
         }
