@@ -19,9 +19,10 @@ public class UserConverter {
 
     public UserDTO convertEntitytoDTO(UserEntity param){
         UserDTO userDTO = new UserDTO();
+        userDTO.setId(param.getId());
         userDTO.setOwnerName(param.getOwnerName());
         userDTO.setOwnerEmail(param.getOwnerEmail());
-        userDTO.setPassword(param.getPassword());
+
         userDTO.setPhone(param.getPhone());
         return userDTO;
     }

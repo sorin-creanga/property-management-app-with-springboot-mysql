@@ -22,13 +22,6 @@ public class PropertyEntity {
     @Column (nullable = false)// making sure the title column doesn't accept null values
     private String title;
     private String description;
-    @JsonProperty("owner_name")
-    private String ownerName;
-
-    @Column (unique = true, nullable = false) // making sure no duplicates
-    @Email (message = "@ - Invalid email")  @JsonProperty("owner_email")
-    @NotBlank(message = "Email is required")//checks email validation
-    private String ownerEmail;
     private Double price;
     private String address;
 }
