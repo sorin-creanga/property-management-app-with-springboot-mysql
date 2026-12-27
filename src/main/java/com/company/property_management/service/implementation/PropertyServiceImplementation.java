@@ -4,10 +4,9 @@ import com.company.property_management.entity.PropertyEntity;
 import com.company.property_management.entity.Repository.PropertyRepository;
 import com.company.property_management.service.PropertyService;
 import com.company.property_management.dto.PropertyDTO;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,23 +14,21 @@ import java.util.Optional;
 // factory designs patterns
 
 
-
+@RequiredArgsConstructor
 @Service // singleton instance; could use @Component, @Repository. Singletons are more memory efficient.
 public class PropertyServiceImplementation implements PropertyService {
 
-    @Autowired //avoid null
+     //avoid null
     private PropertyRepository propertyRepository;
 
-    @Autowired
+
     private PropertyConverter propertyConverter;
 
     @Override
     public PropertyDTO saveProperty(PropertyDTO param){//adapter design pattern // Structural
         PropertyEntity pe = propertyConverter.convertDTOtoEntity(param);
         pe = propertyRepository.save(pe);
-
-        PropertyDTO dto = propertyConverter.convertEntitytoDTO(pe);
-        return dto;
+        return propertyConverter.convertEntitytoDTO(pe);
     }
 
     @Override

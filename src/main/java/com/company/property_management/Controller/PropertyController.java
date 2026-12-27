@@ -1,7 +1,7 @@
 package com.company.property_management.Controller;
 
 import com.company.property_management.service.PropertyService;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,8 +15,13 @@ import java.util.List;
 
 
 public class PropertyController {
-    @Autowired // creates a singleton of type PropertyService
-    private PropertyService propertyService1;
+
+
+    private final PropertyService propertyService1;
+
+    PropertyController(PropertyService propertyService){
+        this.propertyService1 = propertyService;
+    }
 
 
     @GetMapping("/hello")
@@ -28,9 +33,7 @@ public class PropertyController {
     @PostMapping("/saveProperty") // post mapping endpoint
     public ResponseEntity<PropertyDTO> saveProperty(@RequestBody PropertyDTO entity) {
     entity = propertyService1.saveProperty(entity);
-    ResponseEntity<PropertyDTO> responseEntity = new ResponseEntity<>(entity, HttpStatus.CREATED);
-
-    return responseEntity;
+    return new ResponseEntity<>(entity, HttpStatus.CREATED);
 }
     @GetMapping("saveProperty")
     public ResponseEntity<List<PropertyDTO>> getAllProperties(){
@@ -41,36 +44,36 @@ public class PropertyController {
              @returns - a list of properties of ResponseEntity<> type.
         */
         List<PropertyDTO> propertyList = propertyService1.getAllProperties();
-        ResponseEntity<List<PropertyDTO>> responseEntity = new ResponseEntity<>(propertyList,HttpStatus.OK);
-        return responseEntity;
+        return new ResponseEntity<>(propertyList,HttpStatus.OK);
+
     }
     @PutMapping("saveProperty/{propertyId}")
     public ResponseEntity updateProperty (@RequestBody PropertyDTO propertyDTO, @PathVariable Long propertyId){
         propertyDTO = propertyService1.updateProperty(propertyDTO,propertyId);
-        ResponseEntity<PropertyDTO> responseEntity = new ResponseEntity<>(propertyDTO, HttpStatus.OK);
-        return responseEntity;
+        return new ResponseEntity<>(propertyDTO, HttpStatus.OK);
+
     }
 
     @PatchMapping("/saveProperty/update-description/{propId}")
     public ResponseEntity<PropertyDTO> updatePropertyDescription(@RequestBody PropertyDTO propertyDTO,@PathVariable Long propId){
         propertyDTO = propertyService1.updatePropertyDescription(propertyDTO,propId);
-        ResponseEntity<PropertyDTO> responseEntity = new ResponseEntity<>(propertyDTO, HttpStatus.OK);
-        return responseEntity;
+        return new ResponseEntity<>(propertyDTO, HttpStatus.OK);
+
     }
 
 
     @PatchMapping("/saveProperty/update-price/{propId}")
     public ResponseEntity<PropertyDTO> updatePropertyPrice(@RequestBody PropertyDTO propertyDTO,@PathVariable Long propId){
         propertyDTO = propertyService1.updatePropertyPrice(propertyDTO,propId);
-        ResponseEntity<PropertyDTO> responseEntity = new ResponseEntity<>(propertyDTO, HttpStatus.OK);
-        return responseEntity;
+        return new ResponseEntity<>(propertyDTO, HttpStatus.OK);
+
     }
 
     @DeleteMapping("/saveProperty/{propId}")
     public ResponseEntity<Void> deleteProperty(@PathVariable Long propId){
         propertyService1.deleteProperty(propId);
-        ResponseEntity<Void> responseEntity = ResponseEntity.noContent().build();
-        return responseEntity;
+        return ResponseEntity.noContent().build();
+
     }
 
 

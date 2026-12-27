@@ -1,8 +1,7 @@
 package com.company.property_management.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+
 import lombok.Getter; // for getters and setters using Lombok
 import lombok.Setter;
 @Getter@Setter
