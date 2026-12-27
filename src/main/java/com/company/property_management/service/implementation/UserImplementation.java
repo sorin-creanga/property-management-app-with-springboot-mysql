@@ -5,17 +5,20 @@ import com.company.property_management.dto.UserDTO;
 import com.company.property_management.entity.Repository.UserRepository;
 import com.company.property_management.entity.UserEntity;
 import com.company.property_management.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserImplementation implements UserService {
 
-    @Autowired
-    private UserRepository userRepository;
 
-    @Autowired
-    private UserConverter userConverter;
+    private final UserRepository userRepository;
+
+    private final UserConverter userConverter;
+
+    public UserImplementation(UserRepository userRepository, UserConverter userConverter){
+        this.userConverter = userConverter;
+        this.userRepository = userRepository;
+    }
 
     @Override
     public UserDTO register(UserDTO param) {
