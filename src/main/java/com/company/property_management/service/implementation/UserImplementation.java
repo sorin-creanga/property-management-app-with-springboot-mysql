@@ -7,6 +7,8 @@ import com.company.property_management.entity.UserEntity;
 import com.company.property_management.service.UserService;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class UserImplementation implements UserService {
 
@@ -30,6 +32,11 @@ public class UserImplementation implements UserService {
 
     @Override
     public UserDTO login(String email, String password) {
-        return null;
+        UserDTO userDTO = null;
+      Optional<UserEntity> optinalUserEntity = userRepository.findByownerEmailAndPassword(email, password);
+       if (optinalUserEntity.isPresent()){
+           userDTO = userConverter.convertEntitytoDTO(optinalUserEntity.get());
+       }
+        return userDTO;
     }
 }
