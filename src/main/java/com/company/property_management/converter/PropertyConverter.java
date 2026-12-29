@@ -11,10 +11,10 @@ public class PropertyConverter {
         PropertyEntity pe = new PropertyEntity();
         pe.setTitle(param.getTitle());
         pe.setAddress(param.getAddress());
-        pe.setOwnerEmail(param.getOwnerEmail());
+
         pe.setPrice(param.getPrice());
         pe.setDescription(param.getDescription());
-        pe.setOwnerName(param.getOwnerName());
+
         return pe;
     }
 
@@ -22,10 +22,10 @@ public class PropertyConverter {
         PropertyDTO pd = new PropertyDTO();
         pd.setTitle(param.getTitle());
         pd.setAddress(param.getAddress());
-        pd.setOwnerEmail(param.getOwnerEmail());
+
         pd.setPrice(param.getPrice());
         pd.setDescription(param.getDescription());
-        pd.setOwnerName(param.getOwnerName());
+
         pd.setId(param.getId());
         return pd;
     }

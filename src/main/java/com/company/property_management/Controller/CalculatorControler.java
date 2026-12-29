@@ -41,10 +41,7 @@ public ResponseEntity<Double> multiply(@RequestBody CalculatorDTO calculatorDTO)
 
     Double result = calculatorDTO.getParam1() * calculatorDTO.getParam2();
 
-    ResponseEntity<Double> responseEntity =
-        new ResponseEntity<>(result, HttpStatus.CREATED);
-
-    return responseEntity;
+    return new ResponseEntity<>(result, HttpStatus.CREATED);
 }
     
    
