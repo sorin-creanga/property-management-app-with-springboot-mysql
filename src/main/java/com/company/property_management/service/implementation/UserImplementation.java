@@ -28,6 +28,19 @@ public class UserImplementation implements UserService {
 
     @Override
     public UserDTO register(UserDTO param) {
+
+        Optional<UserEntity> optionalUser = userRepository.findByOwnerEmail(param.getOwnerName());
+
+        if (optionalUser.isPresent()){
+            List<ErrorModel> errorModelList = new ArrayList<>();
+            ErrorModel errorModel = new ErrorModel();
+            errorModel.setCode("Duplicate Email");
+            errorModel.setMessage("Email already exists");
+            errorModelList.add(errorModel);
+
+            throw new BusinessException(errorModelList);
+        }
+
         UserEntity userEntity = userConverter.convertDTOtoEntity(param);
         userEntity = userRepository.save(userEntity);
         param = userConverter.convertEntitytoDTO(userEntity);
