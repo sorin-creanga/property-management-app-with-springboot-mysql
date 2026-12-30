@@ -7,12 +7,13 @@ import com.company.property_management.dto.UserDTO;
 import com.company.property_management.entity.Repository.UserRepository;
 import com.company.property_management.entity.UserEntity;
 import com.company.property_management.service.UserService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
+@Slf4j
 @Service
 public class UserImplementation implements UserService {
 
@@ -29,9 +30,11 @@ public class UserImplementation implements UserService {
     @Override
     public UserDTO register(UserDTO param) {
 
-        Optional<UserEntity> optionalUser = userRepository.findByOwnerEmail(param.getOwnerName());
+        Optional<UserEntity> optionalUser = userRepository.findByOwnerEmail(param.getOwnerEmail());
 
         if (optionalUser.isPresent()){
+
+            log.warn("This email is a duplicate: {} ", param.getOwnerEmail());
             List<ErrorModel> errorModelList = new ArrayList<>();
             ErrorModel errorModel = new ErrorModel();
             errorModel.setCode("Duplicate Email");
